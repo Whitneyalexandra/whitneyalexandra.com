@@ -17,6 +17,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0}
 img,video{display:block;width:100%;height:100%;object-fit:cover}
 :focus-visible{outline:2px solid #000;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.cover .sl{transition:opacity 1.4s!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wamh" viewBox="0 0 381.44 192.07">
   <g>
@@ -197,7 +198,7 @@ const route=()=>{
 };
 addEventListener('hashchange',route);route();
 const sls=document.querySelectorAll('.cover .sl');let si=0;
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on')},5000);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(()=>{sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on')},rm?7000:5000);
 const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap');let all=[],cur=0;
 const show=i=>{cur=(i+all.length)%all.length;im.src=all[cur].dataset.s;cap.textContent=all[cur].dataset.c};
 document.addEventListener('click',e=>{
