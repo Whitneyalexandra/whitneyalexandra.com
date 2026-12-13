@@ -197,6 +197,7 @@ const route=()=>{
   if(on){const el=h.includes('--')?document.getElementById(h):null;if(el)el.scrollIntoView();else scrollTo(0,0)}
 };
 addEventListener('hashchange',route);route();
+if(matchMedia('(max-width:700px)').matches){document.querySelectorAll('.cover .sl.two').forEach(sl=>{const ims=[...sl.querySelectorAll('img')];ims.slice(1).forEach(im=>{const d=document.createElement('div');d.className='sl';d.appendChild(im);sl.after(d)});sl.classList.remove('two')})}
 const sls=document.querySelectorAll('.cover .sl');let si=0;
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;setInterval(()=>{sls[si].classList.remove('on');si=(si+1)%sls.length;sls[si].classList.add('on')},rm?7000:5000);
 const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap');let all=[],cur=0;
