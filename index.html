@@ -165,7 +165,7 @@ function rows(imgs){
   return out;
 }
 const ids=DATA.map(c=>c.id);
-const clientOf=n=>/nike|jordan/i.test(n)?'Nike':/salehe/i.test(n)?'Salehe Bembury':/^beis/i.test(n)?'Beis':/lost shdws/i.test(n)?'Lost Shdws':/converse/i.test(n)?'Converse':/barriers/i.test(n)?'Barriers Worldwide':/mass appeal/i.test(n)?'Mass Appeal':/urban decay/i.test(n)?'Urban Decay':/smashbox/i.test(n)?'Smashbox':/spunge/i.test(n)?'Spunge by Salehe Bembury':/ohana/i.test(n)?'Ohana Hatake by Takashi Murakami':null;
+const clientOf=n=>/nike|jordan/i.test(n)?'Nike':/spunge/i.test(n)?'Spunge by Salehe Bembury':/salehe/i.test(n)?'Salehe Bembury':/^beis/i.test(n)?'Beis':/lost shdws/i.test(n)?'Lost Shdws':/converse/i.test(n)?'Converse':/barriers/i.test(n)?'Barriers Worldwide':/mass appeal/i.test(n)?'Mass Appeal':/urban decay/i.test(n)?'Urban Decay':/smashbox/i.test(n)?'Smashbox':/ohana/i.test(n)?'Ohana Hatake by Takashi Murakami':null;
 const projHTML=(c,p)=>{
   const body=p.i.length?rows(p.i).map(r=>`<div class="row${r.length===1?' one':''}">${r.map(([s,w,h])=>`<div class="im" style="flex:${(w/h).toFixed(3)} 1 0;aspect-ratio:${w}/${h}" data-s="${esc(s)}" data-c="${esc(p.n)}">${/\.(mp4|webm|mov)$/i.test(s)?`<video src="${esc(s)}" autoplay muted loop playsinline preload="metadata"></video>`:`<img src="${esc(s)}" alt="${esc(p.n)}" loading="lazy">`}</div>`).join('')}</div>`).join(''):`<div class="ec">${'<div>Nike e-comm image</div>'.repeat(4)}</div>`;
   return `<section class="proj" id="${c.id}--${slug(p.n)}"><div class="ph2"><h3>${esc(p.n)}</h3><span>${esc(p.r||c.role)}${p.a?' | Agency: '+esc(p.a):''}</span>${p.x?`<p class="px">${esc(p.x)}</p>`:''}</div>${body}</section>`;
